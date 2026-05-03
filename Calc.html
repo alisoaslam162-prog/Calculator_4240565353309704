@@ -1,0 +1,57 @@
+<style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    input { padding: 10px; margin: 5px; font-size: 16px; }
+    button { padding: 10px 15px; margin: 5px; font-size: 16px; background: #4CAF50; color: white; border: none; border-radius: 5px; }
+    #answer { color: #FF5722; margin-top: 20px; }
+</style>
+
+<h2>Bhai ka Calculator Pro Max</h2>
+<input type="number" id="num1" placeholder="Pehla number">
+<input type="number" id="num2" placeholder="Dusra number">
+<br><br>
+<button onclick="jodo()">Add +</button>
+<button onclick="ghatao()">Minus -</button>
+<button onclick="guna()">Multiply ×</button>
+<button onclick="bhaag()">Divide ÷</button>
+<button onclick="saaf()">Clear</button>
+<h2 id="answer"></h2>
+
+<script>
+function jodo() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+    let sum = Number(a) + Number(b);
+    document.getElementById("answer").innerHTML = "Answer: " + sum;
+}
+
+function ghatao() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+    let diff = Number(a) - Number(b);
+    document.getElementById("answer").innerHTML = "Answer: " + diff;
+}
+
+function guna() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+    let product = Number(a) * Number(b);
+    document.getElementById("answer").innerHTML = "Answer: " + product;
+}
+
+function bhaag() {
+    let a = document.getElementById("num1").value;
+    let b = document.getElementById("num2").value;
+    if (Number(b) === 0) {
+        document.getElementById("answer").innerHTML = "0 se divide nahi hota bhai!";
+    } else {
+        let result = Number(a) / Number(b);
+        document.getElementById("answer").innerHTML = "Answer: " + result;
+    }
+}
+
+function saaf() {
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("answer").innerHTML = "";
+}
+</script>
